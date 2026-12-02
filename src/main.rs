@@ -1,13 +1,18 @@
-mod graph;
 mod edit_state;
+mod graph;
 
 use macroquad::prelude::*;
 
-use graph::*;
 use edit_state::*;
+use graph::*;
 
 #[macroquad::main("Graphite")]
 async fn main() {
+    println!("Copyright (c) 2026 speicherwerk.");
+    println!("This program comes with ABSOLUTELY NO WARRANTY.");
+    println!(
+        "This is free software, and you are welcome to redisctribute it under certain conditions."
+    );
     let mut graph = Graph::new();
     let mut edit = EditState::None(0);
     // cursor on mouse down to distinguish between drag and click
@@ -40,4 +45,3 @@ async fn main() {
         next_frame().await;
     }
 }
-
